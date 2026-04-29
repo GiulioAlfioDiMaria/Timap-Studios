@@ -144,3 +144,33 @@ function onYouTubeIframeAPIReady() {
         });
     });
 }
+
+// 6. Mobile Menu Toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navWrapper = document.querySelector('.nav-wrapper');
+
+    if (mobileMenu && navWrapper) {
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navWrapper.classList.toggle('active');
+            
+            // Toggle body scroll
+            if (navWrapper.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = navWrapper.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navWrapper.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+    }
+});
