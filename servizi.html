@@ -2,9 +2,14 @@
 <html lang="it">
 
 <head>
+    <meta name="description"
+        content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Servizi - Timap Studios</title>
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="main.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -31,7 +36,7 @@
                     <li><a href="team.html">Team</a></li>
                 </ul>
             </nav>
-            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-play"></i></a>
         </div>
     </header>
 
@@ -39,9 +44,9 @@
     <section class="services-hero-section">
         <div class="container">
             <div class="page-header text-center">
-                <h1 class="fade-in-up">Cosa possiamo fare per te</h1>
+                <h1 class="fade-in-up">Cosa possiamo<br>fare per te</h1>
                 <p class="subtitle fade-in-up mx-auto" style="transition-delay: 0.1s; max-width: 600px;">Dalla pellicola
-                    al digitale, trasformiamo la tua visione in realtà. Scopri le nostre aree di competenza.</p>
+                    al digitale, trasformiamo la tua visione in realtà. <br>Scopri le nostre aree di competenza.</p>
             </div>
         </div>
     </section>
@@ -62,10 +67,10 @@
                         <li><i class="fa-solid fa-scissors"></i> Post-produzione e Color Grading</li>
                     </ul>
                     <a href="progetti.html?filter=cortometraggio" class="text-link">ESPLORA LE NOSTRE STORIE <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="service-video">
-                    <iframe id="yt-1"
+                    <iframe loading="lazy" id="yt-1"
                         src="https://www.youtube.com/embed/FE6j0OGiGKc?enablejsapi=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0&rel=0"
                         frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
@@ -74,7 +79,7 @@
             <!-- Service 2 -->
             <div class="service-box reverse fade-in-up" style="transition-delay: 0.1s;">
                 <div class="service-video">
-                    <iframe id="yt-2"
+                    <iframe loading="lazy" id="yt-2"
                         src="https://www.youtube.com/embed/FE6j0OGiGKc?enablejsapi=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0&rel=0"
                         frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
@@ -88,7 +93,7 @@
                         <li><i class="fa-solid fa-mobile-screen"></i> Contenuti Social ad Alto Impatto</li>
                     </ul>
                     <a href="progetti.html?filter=spot" class="text-link">ESPLORA GLI SPOT <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
             </div>
 
@@ -105,10 +110,10 @@
                         <li><i class="fa-solid fa-microphone-lines"></i> Registrazione Audio Professionale</li>
                     </ul>
                     <a href="progetti.html?filter=evento" class="text-link">ESPLORA GLI EVENTI <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="service-video">
-                    <iframe id="yt-3"
+                    <iframe loading="lazy" id="yt-3"
                         src="https://www.youtube.com/embed/FE6j0OGiGKc?enablejsapi=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0&rel=0"
                         frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                 </div>
@@ -120,33 +125,78 @@
     <section class="workflow-section">
         <div class="container">
             <div class="page-header text-center" style="margin-bottom: 80px;">
-                <h2 class="fade-in-up" style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 10px;">Il Nostro Metodo
+                <h2 class="fade-in-up" style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 10px;">Hanno scelto la
+                    nostra visione
                 </h2>
                 <p class="subtitle fade-in-up mx-auto"
-                    style="transition-delay: 0.1s; max-width: 600px; color: var(--text-gray);">Tre fasi essenziali per
-                    garantire la massima estetica e funzionalità ad ogni progetto.</p>
+                    style="transition-delay: 0.1s; max-width: 600px; color: var(--text-gray);">Non siamo solo un gruppo
+                    di produzione, siamo i partner creativi di chi cerca un linguaggio visivo capace di restare
+                    impresso.</p>
             </div>
 
-            <div class="workflow-grid">
-                <div class="workflow-card fade-in-up" style="transition-delay: 0.2s;">
-                    <div class="workflow-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                    <h3>1. Esplorazione</h3>
-                    <p>Ascoltiamo la tua idea e definiamo la strategia creativa. Dalla sceneggiatura allo storyboard,
-                        costruiamo solide fondamenta per il racconto.</p>
+            <div class="logo-carousel fade-in-up" style="transition-delay: 0.2s;">
+                <div class="logo-slide-track">
+                    <img loading="lazy" src="img/BiS.png" alt="BiS">
+                    <img loading="lazy" src="img/Atacanì-APS.png" alt="Atacanì APS">
+                    <img loading="lazy" src="img/Logo LCD.png" alt="Logo LCD">
+                    <img loading="lazy" src="img/logo-Klostes.png" alt="Klostes">
+                    <img loading="lazy" src="img/winner logo.webp" alt="Winner Logo">
+                    <img loading="lazy" src="img/TINGIRI-logo.png" alt="Tingiri" class="white-hover-logo">
+                    <img loading="lazy" src="img/parimpampum.png" alt="Parimpampum">
+                    <img loading="lazy" src="img/ironbody palestra.png" alt="Ironbody Palestra">
                 </div>
-
-                <div class="workflow-card fade-in-up" style="transition-delay: 0.3s;">
-                    <div class="workflow-icon"><i class="fa-solid fa-video"></i></div>
-                    <h3>2. Produzione</h3>
-                    <p>Il set è il nostro habitat. Organizziamo riprese impeccabili avvalendoci delle migliori
-                        attrezzature e di una profonda cura della luce e dell'inquadratura.</p>
+                <!-- Duplicate for infinite scroll -->
+                <div class="logo-slide-track" aria-hidden="true">
+                    <img loading="lazy" src="img/BiS.png" alt="BiS">
+                    <img loading="lazy" src="img/Atacanì-APS.png" alt="Atacanì APS">
+                    <img loading="lazy" src="img/Logo LCD.png" alt="Logo LCD">
+                    <img loading="lazy" src="img/logo-Klostes.png" alt="Klostes">
+                    <img loading="lazy" src="img/winner logo.webp" alt="Winner Logo">
+                    <img loading="lazy" src="img/TINGIRI-logo.png" alt="Tingiri" class="white-hover-logo">
+                    <img loading="lazy" src="img/parimpampum.png" alt="Parimpampum">
+                    <img loading="lazy" src="img/ironbody palestra.png" alt="Ironbody Palestra">
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="workflow-card fade-in-up" style="transition-delay: 0.4s;">
-                    <div class="workflow-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3>3. Post-Produzione</h3>
-                    <p>Diamo anima al girato. Il montaggio dà il ritmo, il color grading definisce l'emozione e il sound
-                        design completa l'immersione.</p>
+
+    <!-- I nostri progetti -->
+    <section id="progetti" class="projects">
+        <div class="container projects-container">
+            <div class="section-top flex-between">
+                <h2 class="section-title fade-in-up">I nostri progetti</h2>
+                <a href="progetti.html" class="text-link fade-in-up">TUTTI I PROGETTI <i
+                        class="fa-solid fa-play"></i></a>
+            </div>
+            <div class="projects-grid">
+                <a href="io-sono-esorcista.html" class="project-card fade-in-up"
+                    style="background-image: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&q=80&w=2000');">
+                    <div class="project-info">
+                        <h3>Io sono Esorcista</h3>
+                        <span class="tag">Cortometraggio</span>
+                    </div>
+                </a>
+                <div class="project-card fade-in-up"
+                    style="background-image: url('https://images.unsplash.com/photo-1535016120720-40c746a4614b?auto=format&fit=crop&q=80&w=2000'); transition-delay: 0.1s;">
+                    <div class="project-info">
+                        <h3>LCD Servizi S.R.L.</h3>
+                        <span class="tag">Spot pubblicitario</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up"
+                    style="background-image: url('https://images.unsplash.com/photo-1516280440503-62507851d7c3?auto=format&fit=crop&q=80&w=2000'); transition-delay: 0.2s;">
+                    <div class="project-info">
+                        <h3>Festival delle Parrocchie 4</h3>
+                        <span class="tag">Evento teatrale</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in-up"
+                    style="background-image: url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&q=80&w=2000'); transition-delay: 0.3s;">
+                    <div class="project-info">
+                        <h3>L'uomo che cadde sulla terra</h3>
+                        <span class="tag">Cortometraggio</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -161,7 +211,7 @@
                 <div class="footer-left fade-in-up">
                     <h2>Hai un'idea che merita<br>di essere girata?</h2>
                     <a href="contatti.html" class="btn btn-primary btn-contact-footer">CONTATTACI <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
 
                 <div class="footer-right">
@@ -185,21 +235,21 @@
                         </ul>
                     </div>
                     <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
-                        <a href="https://www.youtube.com/@timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-youtube"></i></a>
-                        <a href="https://instagram.com/timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.youtube.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://instagram.com/timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.linkedin.com/company/timapstudios/" arget="_blank"
+                            rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom fade-in-up" style="transition-delay: 0.4s;">
                 <p>&copy; 2026 Timap Studios. Tutti i diritti riservati. P.IVA: IT05910990877</p>
                 <div class="footer-center">
-                    <img src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
+                    <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
                     <a href="#">Terms and Condition</a>
@@ -210,92 +260,14 @@
         </div>
     </footer>
 
-    <!-- Custom Cursor Script -->
-    <script>
-        const cursor = document.querySelector('.custom-cursor');
-        const interactives = document.querySelectorAll('a, button, input, select, textarea');
-
-        window.addEventListener('mousemove', (e) => {
-            cursor.style.setProperty('--mouse-x', e.clientX + 'px');
-            cursor.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-
-        interactives.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
-        });
-
-        // Intersection Observer for scroll animations
-        const faders = document.querySelectorAll('.fade-in-up');
-
-        const appearOptions = {
-            threshold: 0,
-            rootMargin: "0px 0px -100px 0px"
-        };
-
-        const appearOnScroll = new IntersectionObserver(function (
-            entries,
-            appearOnScroll
-        ) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('appear');
-                    appearOnScroll.unobserve(entry.target);
-                }
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-
-        // Trigger animation immediately for the hero section
-        setTimeout(() => {
-            document.querySelectorAll('.services-hero-section .fade-in-up').forEach(el => {
-                el.classList.add('appear');
-            });
-        }, 100);
-    </script>
+    
 
     <!-- YouTube IFrame Player API for hover video play/pause -->
     <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        // Store YT player references
-        const ytPlayers = {};
-        const cardPlayerMap = [
-            { cardSelector: '.service-box:nth-child(1)', playerId: 'yt-1' },
-            { cardSelector: '.service-box:nth-child(2)', playerId: 'yt-2' },
-            { cardSelector: '.service-box:nth-child(3)', playerId: 'yt-3' },
-        ];
-
-        function onYouTubeIframeAPIReady() {
-            cardPlayerMap.forEach(({ cardSelector, playerId }) => {
-                ytPlayers[playerId] = new YT.Player(playerId, {
-                    events: {
-                        onReady: (event) => {
-                            // Start paused
-                            event.target.pauseVideo();
-                        }
-                    }
-                });
-
-                const card = document.querySelector(cardSelector);
-                if (!card) return;
-
-                card.addEventListener('mouseenter', () => {
-                    const player = ytPlayers[playerId];
-                    if (player && player.playVideo) player.playVideo();
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    const player = ytPlayers[playerId];
-                    if (player && player.pauseVideo) player.pauseVideo();
-                });
-            });
-        }
-    </script>
+    
 </body>
 
 </html>
+
+
+

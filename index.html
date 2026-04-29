@@ -2,9 +2,14 @@
 <html lang="it">
 
 <head>
+    <meta name="description"
+        content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timap Studios</title>
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="main.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -20,25 +25,25 @@
     <!-- Header -->
     <header class="header">
         <div class="container header-container">
-            <a href="#" class="logo">
+            <a href="index.html" class="logo">
                 <img src="img/logo scritta.svg" alt="Timap Studios Logo">
             </a>
             <nav class="nav">
                 <ul>
-                    <li><a href="#">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="servizi.html">Servizi</a></li>
                     <li><a href="progetti.html">Progetti</a></li>
                     <li><a href="team.html">Team</a></li>
                 </ul>
             </nav>
-            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-play"></i></a>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="video-background">
-            <iframe
+            <iframe loading="lazy"
                 src="https://www.youtube.com/embed/FE6j0OGiGKc?autoplay=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0"
                 frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
             </iframe>
@@ -52,7 +57,7 @@
     <!-- Introduzione -->
     <section class="about-intro text-left">
         <div class="container about-intro-container">
-            <h2 class="fade-in-up">Siamo un gruppo di video maker, creativi e tecnici
+            <h2 class="fade-in-up" id="about-intro-text">Siamo un gruppo di video maker, creativi e tecnici
                 specializzati nella produzione video. Dalla creazione di contenuti per YouTube fino ai set
                 cinematografici professionali, realizziamo immagini ad alto impatto visivo progettate per restare
                 impresse.</h2>
@@ -63,26 +68,26 @@
     <section id="servizi" class="services section-dark">
         <div class="container">
             <div class="services-header">
-                <h2 class="section-title fade-in-up">Ogni visione richiede un linguaggio unico</h2>
+                <h2 class="section-title fade-in-up">Ogni visione richiede un linguaggio <span class="highlight-underline">unico</span></h2>
             </div>
             <div class="services-grid">
                 <div class="card service-card fade-in-up">
                     <h3>Cinema &amp; Narrative</h3>
                     <p>Progettiamo e produciamo contenuti originali, dai cortometraggi ai saggi cinematografici. La
                         nostra forza è il racconto puro.</p>
-                    <a href="#" class="text-link">ESPLORA LE NOSTRE STORIE <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="progetti.html?filter=cortometraggio" class="text-link">ESPLORA LE NOSTRE STORIE <i class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="card service-card fade-in-up" style="transition-delay: 0.1s;">
                     <h3>Brand &amp; Advertising</h3>
                     <p>Traduciamo i valori del tuo business nel linguaggio del cinema. Creiamo video promozionali e
                         campagne che parlano al cuore del tuo pubblico.</p>
-                    <a href="#" class="text-link">VALORIZZA IL TUO BRAND <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="progetti.html?filter=spot" class="text-link">VALORIZZA IL TUO BRAND <i class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="card service-card fade-in-up" style="transition-delay: 0.2s;">
                     <h3>Live &amp; Performance</h3>
                     <p>Documentiamo l'irripetibile. Riprese professionali per teatro, musica ed eventi, curate con un
                         taglio autoriale e dinamico.</p>
-                    <a href="#" class="text-link">RIVIVI L'EVENTO <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="progetti.html?filter=evento" class="text-link">RIVIVI L'EVENTO <i class="fa-solid fa-play"></i></a>
                 </div>
             </div>
         </div>
@@ -94,16 +99,16 @@
             <div class="section-top flex-between">
                 <h2 class="section-title fade-in-up">I nostri progetti</h2>
                 <a href="progetti.html" class="text-link fade-in-up">TUTTI I PROGETTI <i
-                        class="fa-solid fa-arrow-right"></i></a>
+                        class="fa-solid fa-play"></i></a>
             </div>
             <div class="projects-grid">
-                <div class="project-card fade-in-up"
+                <a href="io-sono-esorcista.html" class="project-card fade-in-up"
                     style="background-image: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&q=80&w=2000');">
                     <div class="project-info">
                         <h3>Io sono Esorcista</h3>
                         <span class="tag">Cortometraggio</span>
                     </div>
-                </div>
+                </a>
                 <div class="project-card fade-in-up"
                     style="background-image: url('https://images.unsplash.com/photo-1535016120720-40c746a4614b?auto=format&fit=crop&q=80&w=2000'); transition-delay: 0.1s;">
                     <div class="project-info">
@@ -133,9 +138,8 @@
     <section id="collettivo" class="collective section-dark">
         <div class="container collective-container">
             <div class="section-top flex-between">
-                <h2 class="section-title fade-in-up">L'alchimia dietro ogni video</h2>
-                <a href="team.html" class="text-link fade-in-up">SCOPRI IL TEAM <i
-                        class="fa-solid fa-arrow-right"></i></a>
+                <h2 class="section-title fade-in-up"><span class="highlight-underline">L'alchimia</span> dietro ogni video</h2>
+                <a href="team.html" class="text-link fade-in-up">SCOPRI IL TEAM <i class="fa-solid fa-play"></i></a>
             </div>
         </div>
 
@@ -143,27 +147,37 @@
         <div class="collective-slider fade-in-up" style="transition-delay: 0.1s;">
             <div class="collective-slide-track">
                 <!-- Immagini (ripetute 2 volte per lo scroll infinito) -->
-                <img src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
                     alt="Visione e Set">
-                <img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
                     alt="Tecnica">
-                <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
                     alt="Cura Artigianale">
-                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
                     alt="Cinema">
-                <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
                     alt="Regia">
 
                 <!-- Duplicate -->
-                <img src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
                     alt="Visione e Set">
-                <img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
                     alt="Tecnica">
-                <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
                     alt="Cura Artigianale">
-                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
                     alt="Cinema">
-                <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
+                <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
                     alt="Regia">
             </div>
         </div>
@@ -173,23 +187,26 @@
     <section class="youtube-section">
         <div class="container yt-container">
             <div class="section-top flex-between">
-                <h2 class="section-title fade-in-up">La nostra voce sul Cinema</h2>
-                <a href="#" class="text-link fade-in-up">VISITA IL CANALE <i class="fa-solid fa-arrow-right"></i></a>
+                <h2 class="section-title fade-in-up">La nostra voce sul <span class="highlight-underline">Cinema</span></h2>
+                <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="text-link fade-in-up">VISITA IL CANALE <i class="fa-solid fa-play"></i></a>
             </div>
             <div class="yt-grid">
                 <div class="yt-card fade-in-up">
-                    <a href="https://youtu.be/iF7VvR9SV8E" target="_blank" style="display: block;">
+                    <a href="https://youtu.be/iF7VvR9SV8E" arget="_blank" rel="noopener noreferrer"
+                        style="display: block;">
                         <div class="yt-thumbnail" style="background-image: url('img/copertina_deltoro.jpg');"></div>
                     </a>
                     <div class="yt-info">
                         <h3>Guillermo del Toro e Frankenstein: una storia d'amore lunga trent'anni</h3>
                         <p>Da bambino, Del Toro si è riconosciuto nella Creatura di Mary Shelley — non come...</p>
-                        <a href="https://youtu.be/iF7VvR9SV8E" target="_blank" class="text-link">GUARDA IL VIDEO SU
-                            YOUTUBE <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://youtu.be/iF7VvR9SV8E" arget="_blank" rel="noopener noreferrer"
+                            class="text-link">GUARDA IL VIDEO SU
+                            YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
                 <div class="yt-card fade-in-up" style="transition-delay: 0.1s;">
-                    <a href="https://youtu.be/wAAH2jsHn4s" target="_blank" style="display: block;">
+                    <a href="https://youtu.be/wAAH2jsHn4s" arget="_blank" rel="noopener noreferrer"
+                        style="display: block;">
                         <div class="yt-thumbnail" style="background-image: url('img/copertina_sentimal\ hamnet.jpg');">
                         </div>
                     </a>
@@ -197,19 +214,22 @@
                         <h3>HAMNET e SENTIMENTAL VALUE sono lo STESSO FILM?! | Analisi e Confronto (Oscar 2026)</h3>
                         <p>Esiste una coincidenza incredibile nella stagione dei premi 2026: due dei film più
                             acclamati...</p>
-                        <a href="https://youtu.be/wAAH2jsHn4s" target="_blank" class="text-link">GUARDA IL VIDEO SU
-                            YOUTUBE <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://youtu.be/wAAH2jsHn4s" arget="_blank" rel="noopener noreferrer"
+                            class="text-link">GUARDA IL VIDEO SU
+                            YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
                 <div class="yt-card fade-in-up" style="transition-delay: 0.2s;">
-                    <a href="https://youtu.be/leI9GPtgaSE" target="_blank" style="display: block;">
+                    <a href="https://youtu.be/leI9GPtgaSE" arget="_blank" rel="noopener noreferrer"
+                        style="display: block;">
                         <div class="yt-thumbnail" style="background-image: url('img/copertina_gunn.jpg');"></div>
                     </a>
                     <div class="yt-info">
                         <h3>Ma chi è il regista di Superman?<br>La storia di James Gunn<br>Ma chi è..? #1</h3>
                         <p>Scopriamo insieme la storia incredibile di<br>James Gunn: dagli inizi nei film trash...</p>
-                        <a href="https://youtu.be/leI9GPtgaSE" target="_blank" class="text-link">GUARDA IL VIDEO SU
-                            YOUTUBE <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://youtu.be/leI9GPtgaSE" arget="_blank" rel="noopener noreferrer"
+                            class="text-link">GUARDA IL VIDEO SU
+                            YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
             </div>
@@ -223,14 +243,14 @@
                 <div class="footer-left fade-in-up">
                     <h2>Hai un'idea che merita<br>di essere girata?</h2>
                     <a href="contatti.html" class="btn btn-primary btn-contact-footer">CONTATTACI <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
 
                 <div class="footer-right">
                     <div class="footer-nav-col fade-in-up" style="transition-delay: 0.1s;">
                         <h4 class="footer-heading">Indice</h4>
                         <ul>
-                            <li><a href="#">Home</a></li>
+                            <li><a href="index.html">Home</a></li>
                             <li><a href="servizi.html">Servizi</a></li>
                             <li><a href="progetti.html">Progetti</a></li>
                             <li><a href="team.html">Team</a></li>
@@ -247,21 +267,21 @@
                         </ul>
                     </div>
                     <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
-                        <a href="https://www.youtube.com/@timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-youtube"></i></a>
-                        <a href="https://instagram.com/timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@timapstudios" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank" class="social-icon"><i
-                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.youtube.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://instagram.com/timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                            class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.linkedin.com/company/timapstudios/" arget="_blank"
+                            rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom fade-in-up" style="transition-delay: 0.4s;">
                 <p>&copy; 2026 Timap Studios. Tutti i diritti riservati.</p>
                 <div class="footer-center">
-                    <img src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
+                    <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
                     <a href="#">Terms and Condition</a>
@@ -275,56 +295,10 @@
     <!-- Back to top button -->
     <a href="#top" id="backToTop" class="back-to-top" aria-label="Torna su"><i class="fa-solid fa-arrow-up"></i></a>
 
-    <!-- Custom Cursor Script -->
-    <script>
-        const cursor = document.querySelector('.custom-cursor');
-        const interactives = document.querySelectorAll('a, button');
-
-        window.addEventListener('mousemove', (e) => {
-            cursor.style.setProperty('--mouse-x', e.clientX + 'px');
-            cursor.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-
-        interactives.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
-        });
-        // Back to Top Button Logic
-        const backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTop.classList.add('is-visible');
-            } else {
-                backToTop.classList.remove('is-visible');
-            }
-        });
-        // Intersection Observer for scroll animations
-        const faders = document.querySelectorAll('.fade-in-up');
-
-        const appearOptions = {
-            threshold: 0,
-            rootMargin: "0px 0px -100px 0px"
-        };
-
-        const appearOnScroll = new IntersectionObserver(function (
-            entries,
-            appearOnScroll
-        ) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('appear');
-                    appearOnScroll.unobserve(entry.target);
-                }
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-
-    </script>
+    
 </body>
 
 </html>
+
+
+

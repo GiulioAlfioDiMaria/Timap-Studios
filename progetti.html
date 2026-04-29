@@ -2,9 +2,13 @@
 <html lang="it">
 
 <head>
+    <meta name="description" content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Progetti - Timap Studios</title>
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="main.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -31,7 +35,7 @@
                     <li><a href="team.html">Team</a></li>
                 </ul>
             </nav>
-            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contatti.html" class="btn btn-primary">Contattaci <i class="fa-solid fa-play"></i></a>
         </div>
     </header>
 
@@ -56,13 +60,13 @@
             <div class="portfolio-grid fade-in-up" style="transition-delay: 0.3s;">
 
                 <!-- Project 1 -->
-                <div class="project-card portfolio-card" data-category="cortometraggio"
+                <a href="io-sono-esorcista.html" class="project-card portfolio-card" data-category="cortometraggio"
                     style="background-image: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&q=80&w=2000');">
                     <div class="project-info">
                         <h3>Io sono Esorcista</h3>
                         <span class="tag">Cortometraggio</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Project 2 -->
                 <div class="project-card portfolio-card" data-category="spot"
@@ -138,7 +142,7 @@
                 <div class="footer-left fade-in-up">
                     <h2>Hai un'idea che merita<br>di essere girata?</h2>
                     <a href="contatti.html" class="btn btn-primary btn-contact-footer">CONTATTACI <i
-                            class="fa-solid fa-arrow-right"></i></a>
+                            class="fa-solid fa-play"></i></a>
                 </div>
 
                 <div class="footer-right">
@@ -162,13 +166,13 @@
                         </ul>
                     </div>
                     <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
-                        <a href="https://www.youtube.com/@timapstudios" target="_blank" class="social-icon"><i
+                        <a href="https://www.youtube.com/@timapstudios" 	arget="_blank" rel="noopener noreferrer" class="social-icon"><i
                                 class="fa-brands fa-youtube"></i></a>
-                        <a href="https://instagram.com/timapstudios" target="_blank" class="social-icon"><i
+                        <a href="https://instagram.com/timapstudios" 	arget="_blank" rel="noopener noreferrer" class="social-icon"><i
                                 class="fa-brands fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@timapstudios" target="_blank" class="social-icon"><i
+                        <a href="https://tiktok.com/@timapstudios" 	arget="_blank" rel="noopener noreferrer" class="social-icon"><i
                                 class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank" class="social-icon"><i
+                        <a href="https://www.linkedin.com/company/timapstudios/" 	arget="_blank" rel="noopener noreferrer" class="social-icon"><i
                                 class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
@@ -176,7 +180,7 @@
             <div class="footer-bottom fade-in-up" style="transition-delay: 0.4s;">
                 <p>&copy; 2026 Timap Studios. Tutti i diritti riservati. P.IVA: IT05910990877</p>
                 <div class="footer-center">
-                    <img src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
+                    <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
                     <a href="#">Terms and Condition</a>
@@ -187,102 +191,12 @@
         </div>
     </footer>
 
-    <!-- Custom Cursor Script -->
-    <script>
-        const cursor = document.querySelector('.custom-cursor');
-        const interactives = document.querySelectorAll('a, button, input, select, textarea');
-
-        window.addEventListener('mousemove', (e) => {
-            cursor.style.setProperty('--mouse-x', e.clientX + 'px');
-            cursor.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-
-        interactives.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
-        });
-
-        // Intersection Observer for scroll animations
-        const faders = document.querySelectorAll('.fade-in-up');
-
-        const appearOptions = {
-            threshold: 0,
-            rootMargin: "0px 0px -100px 0px"
-        };
-
-        const appearOnScroll = new IntersectionObserver(function (
-            entries,
-            appearOnScroll
-        ) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('appear');
-                    appearOnScroll.unobserve(entry.target);
-                }
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-
-        // Trigger animation immediately for the head
-        setTimeout(() => {
-            document.querySelectorAll('.portfolio-section .fade-in-up').forEach(el => {
-                el.classList.add('appear');
-            });
-        }, 100);
-
-        // Filter Logic
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const portfolioCards = document.querySelectorAll('.portfolio-card');
-
-        // Check for URL parameters
-        const urlParams = new URLSearchParams(window.location.search);
-        const activeFilterParam = urlParams.get('filter');
-
-        // Function to apply filter
-        function applyFilter(btn) {
-            // Remove active class from all buttons
-            filterBtns.forEach(b => b.classList.remove('active'));
-            // Add active class to clicked button
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            portfolioCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filterValue === 'all' || filterValue === category) {
-                    card.style.display = 'flex';
-                    // Add a tiny delay to allow display to apply before re-animating opacity
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'scale(1)';
-                    }, 50);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'scale(0.95)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300); // match standard transition time
-                }
-            });
-        }
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => applyFilter(btn));
-        });
-
-        // Initialize filter based on URL parameter or default to 'all'
-        if (activeFilterParam) {
-            const defaultBtn = document.querySelector(`.filter-btn[data-filter="${activeFilterParam}"]`);
-            if (defaultBtn) {
-                applyFilter(defaultBtn);
-            }
-        }
-    </script>
+    
 </body>
 
 </html>
+
+
+
+
+

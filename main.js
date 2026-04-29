@@ -1,0 +1,146 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Custom Cursor
+    const cursor = document.querySelector('.custom-cursor');
+    if (cursor) {
+        const interactives = document.querySelectorAll('a, button, input, select, textarea');
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.setProperty('--mouse-x', e.clientX + 'px');
+            cursor.style.setProperty('--mouse-y', e.clientY + 'px');
+        });
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
+        });
+    }
+
+    // 2. Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('is-visible');
+            } else {
+                backToTop.classList.remove('is-visible');
+            }
+        });
+    }
+
+    // 3. Intersection Observer for Scroll Animations
+    const faders = document.querySelectorAll('.fade-in-up');
+    if (faders.length > 0) {
+        const appearOptions = {
+            threshold: 0,
+            rootMargin: "0px 0px -100px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    }
+
+    // Trigger animation immediately for the hero section (servizi.html)
+    setTimeout(() => {
+        document.querySelectorAll('.services-hero-section .fade-in-up').forEach(el => {
+            el.classList.add('appear');
+        });
+    }, 100);
+
+    // 4. Text Reveal on Scroll Line by Line (index.html)
+    const textReveal = document.getElementById('about-intro-text');
+    if (textReveal) {
+        const text = textReveal.innerText;
+        textReveal.innerHTML = '';
+        const words = text.split(/(\s+)/);
+        words.forEach(wordAndSpace => {
+            if (wordAndSpace.trim() === '') {
+                textReveal.appendChild(document.createTextNode(wordAndSpace));
+            } else {
+                const span = document.createElement('span');
+                span.textContent = wordAndSpace;
+                span.style.color = 'rgba(255, 255, 255, 0.2)';
+                span.style.display = 'inline-block';
+                span.style.fontFamily = 'inherit';
+                span.className = 'reveal-word';
+                textReveal.appendChild(span);
+            }
+        });
+
+        const wordSpans = textReveal.querySelectorAll('.reveal-word');
+        const totalWords = wordSpans.length;
+
+        window.addEventListener('scroll', () => {
+            const rect = textReveal.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            const startAnim = windowHeight * 0.9;
+            const endAnim = windowHeight * 0.6;
+            let progress = (startAnim - rect.top) / (startAnim - endAnim);
+
+            if (progress < 0) progress = 0;
+            if (progress > 1) progress = 1;
+
+            wordSpans.forEach((span, index) => {
+                const wordStart = index / totalWords;
+                const wordEnd = (index + 1) / totalWords;
+
+                if (progress >= wordEnd) {
+                    span.style.color = '#ffffff';
+                    span.style.backgroundImage = 'none';
+                    span.style.webkitTextFillColor = 'initial';
+                } else if (progress <= wordStart) {
+                    span.style.color = 'rgba(255, 255, 255, 0.2)';
+                    span.style.backgroundImage = 'none';
+                    span.style.webkitTextFillColor = 'initial';
+                } else {
+                    const percent = ((progress - wordStart) / (wordEnd - wordStart)) * 100;
+                    span.style.color = 'transparent';
+                    span.style.backgroundImage = `linear-gradient(to right, #ffffff ${percent}%, rgba(255, 255, 255, 0.2) ${percent}%)`;
+                    span.style.webkitBackgroundClip = 'text';
+                    span.style.backgroundClip = 'text';
+                }
+            });
+        });
+        window.dispatchEvent(new Event('scroll'));
+    }
+});
+
+// 5. YouTube IFrame Player API for hover video play/pause (servizi.html)
+let ytPlayers = {};
+const cardPlayerMap = [
+    { cardSelector: '.service-box:nth-child(1)', playerId: 'yt-1' },
+    { cardSelector: '.service-box:nth-child(2)', playerId: 'yt-2' },
+    { cardSelector: '.service-box:nth-child(3)', playerId: 'yt-3' },
+];
+
+function onYouTubeIframeAPIReady() {
+    cardPlayerMap.forEach(({ cardSelector, playerId }) => {
+        const card = document.querySelector(cardSelector);
+        if (!card || !document.getElementById(playerId)) return;
+        
+        ytPlayers[playerId] = new YT.Player(playerId, {
+            events: {
+                onReady: (event) => {
+                    event.target.pauseVideo();
+                }
+            }
+        });
+
+        card.addEventListener('mouseenter', () => {
+            const player = ytPlayers[playerId];
+            if (player && player.playVideo) player.playVideo();
+        });
+
+        card.addEventListener('mouseleave', () => {
+            const player = ytPlayers[playerId];
+            if (player && player.pauseVideo) player.pauseVideo();
+        });
+    });
+}
