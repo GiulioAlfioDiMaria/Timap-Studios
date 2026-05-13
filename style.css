@@ -507,15 +507,15 @@ iframe {
 
 /* Hover interation with :has() */
 .services:has(.service-card:nth-child(1):hover) {
-    background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=2059&ixlib=rb-4.0.3');
+    background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=2000');
 }
 
 .services:has(.service-card:nth-child(2):hover) {
-    background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=2071&ixlib=rb-4.0.3');
+    background-image: url('https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=2000&q=80');
 }
 
 .services:has(.service-card:nth-child(3):hover) {
-    background-image: url('https://images.unsplash.com/photo-1516280440503-62507851d7c3?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3');
+    background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&q=80&w=2000');
 }
 
 .services:has(.service-card:hover)::before {
@@ -853,12 +853,12 @@ iframe {
 @media (max-width: 992px) {
 
     .services-grid,
-    .yt-grid,
-    .layout-split {
-        flex-direction: column;
+    .yt-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .layout-split {
+        flex-direction: column;
         gap: 40px;
     }
 
@@ -870,6 +870,12 @@ iframe {
         flex-direction: column;
         gap: 50px;
     }
+    
+    .footer-right {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 40px;
+    }
 
     .footer-bottom {
         flex-direction: column;
@@ -880,6 +886,17 @@ iframe {
 }
 
 @media (max-width: 768px) {
+    :root {
+        --padding-section: 60px;
+    }
+
+    .header {
+        padding: 15px 20px;
+        width: calc(100% - 20px);
+    }
+
+    .services-grid,
+    .yt-grid,
     .projects-grid {
         grid-template-columns: 1fr;
     }
@@ -892,6 +909,45 @@ iframe {
 
     .section-desc.right-align {
         text-align: left;
+    }
+    
+    .footer {
+        padding: 50px 0 30px 0;
+    }
+    
+    .footer-left h2 {
+        font-size: 28px;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .about-intro-container h2 {
+        font-size: 24px;
+    }
+
+    .service-card {
+        padding: 30px 20px;
+    }
+
+    .yt-info {
+        padding: 20px;
+    }
+
+    .collective-slide-track img {
+        height: 250px;
+    }
+
+    .logo-slide-track img {
+        height: 40px;
+    }
+
+    .portfolio-section,
+    .services-hero-section,
+    .team-section {
+        padding-top: 140px;
     }
 }
 

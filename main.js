@@ -174,3 +174,41 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// 7. Portfolio Filtering
+document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    if (filterBtns.length > 0 && portfolioCards.length > 0) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const filterParam = urlParams.get('filter');
+
+        function applyFilter(filterValue) {
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === filterValue) {
+                    btn.classList.add('active');
+                }
+            });
+
+            portfolioCards.forEach(card => {
+                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        if (filterParam) {
+            applyFilter(filterParam);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyFilter(btn.getAttribute('data-filter'));
+            });
+        });
+    }
+});
