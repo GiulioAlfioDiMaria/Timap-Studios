@@ -1,15 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Custom Cursor
+    // 1. Custom Cursor (solo con mouse; sui touch resta il comportamento nativo)
     const cursor = document.querySelector('.custom-cursor');
-    if (cursor) {
-        const interactives = document.querySelectorAll('a, button, input, select, textarea');
+    if (cursor && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.documentElement.classList.add('has-cursor');
+        const interactive = 'a, button, input, select, textarea, .gallery-item, .grading-slider-handle, .video-poster-overlay';
         window.addEventListener('mousemove', (e) => {
             cursor.style.setProperty('--mouse-x', e.clientX + 'px');
             cursor.style.setProperty('--mouse-y', e.clientY + 'px');
+            cursor.classList.add('is-ready');
         });
-        interactives.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
+        document.addEventListener('mouseover', (e) => {
+            const labelled = e.target.closest('[data-cursor]');
+            cursor.classList.toggle('is-hovering', !!e.target.closest(interactive));
+            cursor.classList.toggle('has-label', !!labelled);
+            if (labelled) cursor.dataset.label = labelled.dataset.cursor;
         });
     }
 
@@ -37,6 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('appear');
                     observer.unobserve(entry.target);
+                    // Il ritardo serve solo all'ingresso: non deve rallentare i passaggi del mouse
+                    setTimeout(() => { entry.target.style.transitionDelay = ''; }, 1500);
                 }
             });
         }, appearOptions);
@@ -76,12 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const wordSpans = textReveal.querySelectorAll('.reveal-word');
         const totalWords = wordSpans.length;
 
-        window.addEventListener('scroll', () => {
+        const updateReveal = () => {
             const rect = textReveal.getBoundingClientRect();
             const windowHeight = window.innerHeight;
 
             const startAnim = windowHeight * 0.9;
-            const endAnim = windowHeight * 0.6;
+            const endAnim = windowHeight * 0.3;
             let progress = (startAnim - rect.top) / (startAnim - endAnim);
 
             if (progress < 0) progress = 0;
@@ -107,8 +113,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     span.style.backgroundClip = 'text';
                 }
             });
-        });
-        window.dispatchEvent(new Event('scroll'));
+        };
+        let revealQueued = false;
+        window.addEventListener('scroll', () => {
+            if (revealQueued) return;
+            revealQueued = true;
+            requestAnimationFrame(() => {
+                revealQueued = false;
+                updateReveal();
+            });
+        }, { passive: true });
+        updateReveal();
     }
 });
 
@@ -199,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.style.display = 'none';
                 }
             });
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
         }
 
         if (filterParam) {

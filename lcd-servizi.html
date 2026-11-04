@@ -6,9 +6,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LCD Servizi S.R.L. - Timap Studios</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="img/web/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/web/favicon-192.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Timap Studios">
+    <meta property="og:title" content="LCD Servizi S.R.L. - Timap Studios">
+    <meta property="og:description" content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
+    <meta property="og:url" content="https://giulioalfiodimaria.github.io/Timap-Studios/lcd-servizi.html">
+    <meta property="og:image" content="https://giulioalfiodimaria.github.io/Timap-Studios/img/web/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="fx.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -38,6 +53,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="servizi.html">Servizi</a></li>
                         <li><a href="progetti.html">Progetti</a></li>
+                        <li><a href="io-sono/index.html">Io sono</a></li>
                         <li><a href="team.html">Team</a></li>
                     </ul>
                 </nav>
@@ -49,8 +65,8 @@
     <!-- Project Hero Section -->
     <section class="hero project-hero">
         <div class="video-background">
-            <iframe loading="lazy"
-                src="https://www.youtube.com/embed/FE6j0OGiGKc?autoplay=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0"
+            <iframe title="Showreel Timap Studios" tabindex="-1" aria-hidden="true"
+                src="https://www.youtube.com/embed/FE6j0OGiGKc?autoplay=1&mute=1&loop=1&playlist=FE6j0OGiGKc&start=10&controls=0&rel=0&playsinline=1&disablekb=1&iv_load_policy=3"
                 frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
             </iframe>
         </div>
@@ -122,13 +138,13 @@
         <div class="collective-slider fade-in-up" style="transition-delay: 0.1s;">
             <div class="collective-slide-track">
                 <!-- Immagini (ripetute 2 volte per lo scroll infinito) -->
-                <img loading="lazy" src="img/lcd%20servizi.jpg" alt="Still 1">
+                <img loading="lazy" src="img/web/lcd-servizi.webp" alt="Still 1">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1200" alt="Still 2">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1200" alt="Still 3">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1628177142898-93e46e623f97?auto=format&fit=crop&q=80&w=1200" alt="Still 4">
 
                 <!-- Duplicate -->
-                <img loading="lazy" src="img/lcd%20servizi.jpg" alt="Still 1">
+                <img loading="lazy" src="img/web/lcd-servizi.webp" alt="Still 1">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1200" alt="Still 2">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1200" alt="Still 3">
                 <img loading="lazy" src="https://images.unsplash.com/photo-1628177142898-93e46e623f97?auto=format&fit=crop&q=80&w=1200" alt="Still 4">
@@ -184,6 +200,7 @@
                             <li><a href="index.html">Home</a></li>
                             <li><a href="servizi.html">Servizi</a></li>
                             <li><a href="progetti.html">Progetti</a></li>
+                            <li><a href="io-sono/index.html">Io sono</a></li>
                             <li><a href="team.html">Team</a></li>
                         </ul>
                     </div>
@@ -215,7 +232,7 @@
                     <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
-                    <a href="#">Terms and Condition</a>
+                    <a href="#">Termini e condizioni</a>
                     <a href="#">Privacy Policy</a>
                     <a href="#">Cookie Policy</a>
                 </div>

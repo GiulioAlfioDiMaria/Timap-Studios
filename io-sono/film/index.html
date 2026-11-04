@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta name="description"
+        content="I film della saga Io sono... di Timap Studios. Esplora le opere cinematografiche indipendenti.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Film | Io sono... - Timap Studios</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="../../img/web/favicon-192.png">
+    <link rel="apple-touch-icon" href="../../img/web/favicon-192.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Timap Studios">
+    <meta property="og:title" content="I Film | Io sono... - Timap Studios">
+    <meta property="og:description" content="I film della saga Io sono... di Timap Studios. Esplora le opere cinematografiche indipendenti.">
+    <meta property="og:url" content="https://giulioalfiodimaria.github.io/Timap-Studios/io-sono/film/index.html">
+    <meta property="og:image" content="https://giulioalfiodimaria.github.io/Timap-Studios/img/web/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+    <script src="../../main.js" defer></script>
+    <script src="../../fx.js" defer></script>
+    <script src="../saga.js" defer></script>
+    <!-- Adobe Fonts -->
+    <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../saga.css">
+</head>
+
+<body id="top">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="../../index.html" class="logo">
+                <img src="../../img/logo scritta.svg" alt="Timap Studios Logo">
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="nav-wrapper">
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../index.html">Saga Home</a></li>
+                        <li><a href="index.html" class="active-link">I Film</a></li>
+                        <li><a href="../il-manifesto.html">Il Manifesto</a></li>
+                        <li><a href="../backstage.html">Backstage</a></li>
+                    </ul>
+                </nav>
+                <a href="../../index.html" class="btn btn-primary btn-contact-header"><i class="fa-solid fa-arrow-left"></i> Timap Studios</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Catalogue Intro Section -->
+    <section class="about-intro" style="padding-top: 150px; padding-bottom: 50px;">
+        <div class="container">
+            <div class="services-header fade-in-up" style="margin-top: 0; margin-bottom: 20px;">
+                <h1 class="section-title">La Saga <span class="highlight-underline">Completa</span></h1>
+                <p class="section-desc" style="max-width: 600px; font-size: 16px; margin-top: 15px;">
+                    Esplora le tre produzioni che compongono il cammino artistico di <strong>"Io sono..."</strong>. Ciascuna opera costituisce un microcosmo visivo e tematico a sé stante.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue Grid Section -->
+    <section style="padding-top: 0; padding-bottom: 100px;">
+        <div class="container">
+            <div class="saga-grid">
+                <!-- Film 1: Arrotino -->
+                <div class="saga-card fade-in-up" data-theme="arrotino">
+                    <div class="saga-card-img" style="background-image: url('../img/poster-arrotino.webp'); background-position: center top;"></div>
+                    <div class="saga-card-content">
+                        <h3 style="font-weight: 700; font-family: 'kallisto', sans-serif;">Io sono Arrotino</h3>
+                        <p style="margin-top: 10px;">
+                            Un anziano arrotino percorre le strade della città offrendo un servizio ormai dimenticato. Un viaggio intimo nella solitudine e nella dignità di un artigianato al tramonto.
+                        </p>
+                        <a href="io-sono-arrotino.html" class="btn btn-primary" style="margin-top: 20px; align-self: flex-start; font-size: 10px; padding: 10px 20px;">Esplora il film <i class="fa-solid fa-play"></i></a>
+                    </div>
+                </div>
+
+                <!-- Film 2: Esorcista -->
+                <div class="saga-card fade-in-up" data-theme="esorcista" style="transition-delay: 0.1s;">
+                    <div class="saga-card-img" style="background-image: url('../../img/web/io-sono-esorcista.webp'); background-position: center center;"></div>
+                    <div class="saga-card-content">
+                        <h3 style="font-weight: 700; font-family: 'kallisto', sans-serif;">Io sono Esorcista</h3>
+                        <p style="margin-top: 10px;">
+                            Padre Gismondo e il suo goffo assistente Padre Ildebrando alle prese con la burocrazia dell'Associazione Esorcisti Mondiali. Un finto documentario comico dai toni horror.
+                        </p>
+                        <a href="io-sono-esorcista.html" class="btn btn-primary" style="margin-top: 20px; align-self: flex-start; font-size: 10px; padding: 10px 20px;">Esplora il film <i class="fa-solid fa-play"></i></a>
+                    </div>
+                </div>
+
+                <!-- Spin-off: Attore -->
+                <div class="saga-card fade-in-up" data-theme="attore" style="transition-delay: 0.2s;">
+                    <div class="saga-card-img" style="background-image: url('../img/poster-attore.webp'); background-position: center top;"></div>
+                    <div class="saga-card-content">
+                        <h3 style="font-weight: 700; font-family: 'kallisto', sans-serif;">Io era Attore</h3>
+                        <p style="margin-top: 10px;">
+                            Uno spin-off incentrato su un vecchio interprete di teatro che rievoca i suoi monologhi storici per le strade. Una riflessione sulla perdita di sé attraverso l'arte.
+                        </p>
+                        <a href="io-era-attore.html" class="btn btn-primary" style="margin-top: 20px; align-self: flex-start; font-size: 10px; padding: 10px 20px;">Esplora il film <i class="fa-solid fa-play"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-left fade-in-up">
+                    <h2>Hai un'idea che merita<br>di essere girata?</h2>
+                    <a href="../../contatti.html" class="btn btn-primary btn-contact-footer">CONTATTACI <i class="fa-solid fa-play"></i></a>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-nav-col fade-in-up" style="transition-delay: 0.1s;">
+                        <h4 class="footer-heading">Saga Indice</h4>
+                        <ul>
+                            <li><a href="../index.html">Saga Home</a></li>
+                            <li><a href="index.html">I Film</a></li>
+                            <li><a href="../il-manifesto.html">Il Manifesto</a></li>
+                            <li><a href="../backstage.html">Backstage</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-nav-col fade-in-up" style="transition-delay: 0.2s;">
+                        <h4 class="footer-heading">Contatti Timap</h4>
+                        <ul>
+                            <li><a href="mailto:info@timapstudios.it">info@timapstudios.it</a></li>
+                            <li class="contact-person">Fabrizio Lo Faro<br><a href="tel:+393400523247" class="phone-link">+39 340 052 3247</a></li>
+                            <li class="contact-person">Alessandro Conti<br><a href="tel:+393406163508" class="phone-link">+39 340 616 3508</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
+                        <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://instagram.com/timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom fade-in-up" style="transition-delay: 0.4s;">
+                <p>&copy; 2026 Timap Studios. Tutti i diritti riservati.</p>
+                <div class="footer-center">
+                    <img loading="lazy" src="../../img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Termini e condizioni</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#top" id="backToTop" class="back-to-top" aria-label="Torna su"><i class="fa-solid fa-arrow-up"></i></a>
+
+</body>
+
+</html>

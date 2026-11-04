@@ -7,9 +7,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timap Studios</title>
+    <script>
+        try {
+            if (!sessionStorage.getItem('timap-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('intro-on');
+                setTimeout(function () { document.documentElement.classList.remove('intro-on'); }, 7000);
+            }
+        } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="img/web/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/web/favicon-192.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Timap Studios">
+    <meta property="og:title" content="Timap Studios">
+    <meta property="og:description" content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
+    <meta property="og:url" content="https://giulioalfiodimaria.github.io/Timap-Studios/">
+    <meta property="og:image" content="https://giulioalfiodimaria.github.io/Timap-Studios/img/web/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="fx.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -18,6 +41,20 @@
 </head>
 
 <body id="top">
+
+    <!-- Intro: coda pellicola -->
+    <div class="intro-leader" aria-hidden="true">
+        <div class="intro-door intro-door--top"></div>
+        <div class="intro-door intro-door--bottom"></div>
+        <div class="intro-frame">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"></circle>
+                <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"></circle>
+                <circle class="intro-sweep" cx="100" cy="100" r="41" fill="none" stroke="rgba(251,124,32,.55)" stroke-width="82" transform="rotate(-90 100 100)"></circle>
+            </svg>
+            <span class="intro-num">3</span>
+        </div>
+    </div>
 
     <!-- Custom Cursor -->
     <div class="custom-cursor"></div>
@@ -39,6 +76,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="servizi.html">Servizi</a></li>
                         <li><a href="progetti.html">Progetti</a></li>
+                        <li><a href="io-sono/index.html">Io sono</a></li>
                         <li><a href="team.html">Team</a></li>
                     </ul>
                 </nav>
@@ -48,10 +86,12 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" data-hero-pin>
         <div class="video-background">
-            <iframe loading="lazy"
-                src="https://www.youtube.com/embed/FE6j0OGiGKc?autoplay=1&mute=1&loop=1&playlist=FE6j0OGiGKc&controls=0&showinfo=0"
+            <!-- Quando avrete lo showreel, sostituite l'iframe con:
+                 <video src="video/showreel.mp4" poster="img/web/showreel-poster.webp" autoplay muted loop playsinline></video> -->
+            <iframe title="Showreel Timap Studios" tabindex="-1" aria-hidden="true"
+                src="https://www.youtube.com/embed/FE6j0OGiGKc?autoplay=1&mute=1&loop=1&playlist=FE6j0OGiGKc&start=10&controls=0&rel=0&playsinline=1&disablekb=1&iv_load_policy=3"
                 frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
             </iframe>
         </div>
@@ -75,22 +115,26 @@
     <section id="servizi" class="services section-dark">
         <div class="container">
             <div class="services-header">
+                <p class="scene-tag">Scena 01 — Servizi</p>
                 <h2 class="section-title fade-in-up">Ogni visione richiede un linguaggio <span class="highlight-underline">unico</span></h2>
             </div>
             <div class="services-grid">
                 <div class="card service-card fade-in-up">
+                    <span class="service-num">01</span>
                     <h3>Cinema &amp; Narrative</h3>
                     <p>Progettiamo e produciamo contenuti originali, dai cortometraggi ai saggi cinematografici. La
                         nostra forza è il racconto puro.</p>
                     <a href="progetti.html?filter=cortometraggio" class="text-link">ESPLORA LE NOSTRE STORIE <i class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="card service-card fade-in-up" style="transition-delay: 0.1s;">
+                    <span class="service-num">02</span>
                     <h3>Brand &amp; Advertising</h3>
                     <p>Traduciamo i valori del tuo business nel linguaggio del cinema. Creiamo video promozionali e
                         campagne che parlano al cuore del tuo pubblico.</p>
                     <a href="progetti.html?filter=spot" class="text-link">VALORIZZA IL TUO BRAND <i class="fa-solid fa-play"></i></a>
                 </div>
                 <div class="card service-card fade-in-up" style="transition-delay: 0.2s;">
+                    <span class="service-num">03</span>
                     <h3>Live &amp; Performance</h3>
                     <p>Documentiamo l'irripetibile. Riprese professionali per teatro, musica ed eventi, curate con un
                         taglio autoriale e dinamico.</p>
@@ -100,50 +144,94 @@
         </div>
     </section>
 
-    <!-- I nostri progetti -->
-    <section id="progetti" class="projects">
-        <div class="container projects-container">
+    <!-- I nostri progetti: pellicola orizzontale -->
+    <section id="progetti" class="projects film-strip">
+        <div class="container film-strip-head">
+            <p class="scene-tag">Scena 02 — Progetti</p>
             <div class="section-top flex-between">
                 <h2 class="section-title fade-in-up">I nostri progetti</h2>
-                <a href="progetti.html" class="text-link fade-in-up">TUTTI I PROGETTI <i
-                        class="fa-solid fa-play"></i></a>
+                <a href="progetti.html" class="text-link fade-in-up">TUTTI I PROGETTI <i class="fa-solid fa-play"></i></a>
             </div>
-            <div class="projects-grid">
-                <a href="io-sono-esorcista.html" class="project-card fade-in-up"
-                    style="background-image: url('img/io%20sono%20esorcista.png');">
-                    <div class="project-info">
+        </div>
+        <div class="film-strip-viewport">
+            <div class="film-strip-track">
+                <a href="io-sono-esorcista.html" data-cursor="Guarda" class="film-panel">
+                    <div class="film-panel-media"><img src="img/web/io-sono-esorcista.webp" alt="Io sono Esorcista" loading="lazy"></div>
+                    <div class="film-panel-info">
+                        <span class="film-panel-num">01 / 04</span>
                         <h3>Io sono Esorcista</h3>
                         <span class="tag">Cortometraggio</span>
                     </div>
                 </a>
-                <a href="lcd-servizi.html" class="project-card fade-in-up"
-                    style="background-image: url('img/lcd%20servizi.jpg'); transition-delay: 0.1s;">
-                    <div class="project-info">
+                <a href="lcd-servizi.html" data-cursor="Guarda" class="film-panel">
+                    <div class="film-panel-media"><img src="img/web/lcd-servizi.webp" alt="LCD Servizi S.R.L." loading="lazy"></div>
+                    <div class="film-panel-info">
+                        <span class="film-panel-num">02 / 04</span>
                         <h3>LCD Servizi S.R.L.</h3>
                         <span class="tag">Spot pubblicitario</span>
                     </div>
                 </a>
-                <a href="festival-parrocchie.html" class="project-card fade-in-up"
-                    style="background-image: url('img/festival%20delle%20parrocchie%204.JPG'); transition-delay: 0.2s;">
-                    <div class="project-info">
+                <a href="festival-parrocchie.html" data-cursor="Guarda" class="film-panel">
+                    <div class="film-panel-media"><img src="img/web/festival-parrocchie-4.webp" alt="Festival delle Parrocchie 4" loading="lazy"></div>
+                    <div class="film-panel-info">
+                        <span class="film-panel-num">03 / 04</span>
                         <h3>Festival delle Parrocchie 4</h3>
                         <span class="tag">Evento teatrale</span>
                     </div>
                 </a>
-                <div class="project-card fade-in-up"
-                    style="background-image: url('img/l%27uomo%20che%20cadde%20sulla%20terra.png'); transition-delay: 0.3s;">
-                    <div class="project-info">
+                <div class="film-panel">
+                    <div class="film-panel-media"><img src="img/web/uomo-cadde-terra.webp" alt="L'uomo che cadde sulla terra" loading="lazy" style="object-position: 50% 10%;"></div>
+                    <div class="film-panel-info">
+                        <span class="film-panel-num">04 / 04</span>
                         <h3>L'uomo che cadde sulla terra</h3>
                         <span class="tag">Cortometraggio</span>
                     </div>
                 </div>
+                <a href="progetti.html" class="film-panel film-panel--end">Tutti i progetti</a>
             </div>
+        </div>
+        <div class="film-strip-progress" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- La saga -->
+    <section id="saga" class="saga-teaser">
+        <div class="container">
+            <p class="scene-tag">Scena 03 — La saga</p>
+            <div class="section-top flex-between" style="margin-bottom: 0;">
+                <h2 class="section-title fade-in-up">L'universo <span class="highlight-underline">Io sono</span></h2>
+                <a href="io-sono/index.html" class="text-link fade-in-up">ENTRA NELLA SAGA <i class="fa-solid fa-play"></i></a>
+            </div>
+            <p class="saga-teaser-lead fade-in-up">Un'indagine antropologica sulla bellezza dell'invisibile.</p>
+        </div>
+        <div class="saga-accordion">
+            <a href="io-sono/film/io-sono-arrotino.html" data-cursor="Entra" class="saga-fold" style="--fold: #fb7c20;">
+                <img src="io-sono/img/still-arrotino.webp" alt="Io sono Arrotino" loading="lazy">
+                <div class="saga-fold-info">
+                    <h3>Io sono Arrotino</h3>
+                    <p>Il tempo scorre lento sul filo di una lama. Una ballata poetica sul tramonto dei vecchi mestieri artigiani.</p>
+                </div>
+            </a>
+            <a href="io-sono/film/io-sono-esorcista.html" data-cursor="Entra" class="saga-fold" style="--fold: #00ff66;">
+                <img src="img/web/io-sono-esorcista.webp" alt="Io sono Esorcista" loading="lazy" style="object-position: 74% 50%;">
+                <div class="saga-fold-info">
+                    <h3>Io sono Esorcista</h3>
+                    <p>Una graffiante commedia horror mockumentary che segue i retroscena burocratici dell'esorcismo italiano.</p>
+                </div>
+            </a>
+            <a href="io-sono/film/io-era-attore.html" data-cursor="Entra" class="saga-fold" style="--fold: #9d4edd;">
+                <img src="io-sono/img/still-attore.webp" alt="Io era Attore" loading="lazy">
+                <div class="saga-fold-info">
+                    <h3>Io era Attore</h3>
+                    <p>Lo spin-off della saga. La storia malinconica di un interprete teatrale intrappolato tra finzione e vita reale.</p>
+                </div>
+            </a>
         </div>
     </section>
 
     <!-- Il Collettivo -->
     <section id="collettivo" class="collective section-dark">
         <div class="container collective-container">
+            <p class="scene-tag">Scena 04 — Il collettivo</p>
             <div class="section-top flex-between">
                 <h2 class="section-title fade-in-up"><span class="highlight-underline">L'alchimia</span> dietro ogni video</h2>
                 <a href="team.html" class="text-link fade-in-up">SCOPRI IL TEAM <i class="fa-solid fa-play"></i></a>
@@ -154,38 +242,20 @@
         <div class="collective-slider fade-in-up" style="transition-delay: 0.1s;">
             <div class="collective-slide-track">
                 <!-- Immagini (ripetute 2 volte per lo scroll infinito) -->
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
-                    alt="Visione e Set">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
-                    alt="Tecnica">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
-                    alt="Cura Artigianale">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
-                    alt="Cinema">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
-                    alt="Regia">
+                <img loading="lazy" src="img/web/io-sono-esorcista.webp" alt="Io sono Esorcista">
+                <img loading="lazy" src="img/web/lcd-servizi.webp" alt="LCD Servizi">
+                <img loading="lazy" src="io-sono/img/still-arrotino.webp" alt="Io sono Arrotino">
+                <img loading="lazy" src="img/web/festival-parrocchie-4.webp" alt="Festival delle Parrocchie 4">
+                <img loading="lazy" src="io-sono/img/still-attore.webp" alt="Io era Attore">
+                <img loading="lazy" src="img/web/uomo-cadde-terra.webp" alt="L'uomo che cadde sulla terra">
 
                 <!-- Duplicate -->
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1588820478144-8d960ed7df03?auto=format&fit=crop&w=600&q=80"
-                    alt="Visione e Set">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80"
-                    alt="Tecnica">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80"
-                    alt="Cura Artigianale">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
-                    alt="Cinema">
-                <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&w=600&q=80"
-                    alt="Regia">
+                <img loading="lazy" src="img/web/io-sono-esorcista.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="img/web/lcd-servizi.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="io-sono/img/still-arrotino.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="img/web/festival-parrocchie-4.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="io-sono/img/still-attore.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="img/web/uomo-cadde-terra.webp" alt="" aria-hidden="true">
             </div>
         </div>
     </section>
@@ -193,53 +263,66 @@
     <!-- La nostra voce sul Cinema -->
     <section class="youtube-section">
         <div class="container yt-container">
+            <p class="scene-tag">Scena 05 — YouTube</p>
             <div class="section-top flex-between">
                 <h2 class="section-title fade-in-up">La nostra voce sul <span class="highlight-underline">Cinema</span></h2>
                 <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="text-link fade-in-up">VISITA IL CANALE <i class="fa-solid fa-play"></i></a>
             </div>
             <div class="yt-grid">
                 <div class="yt-card fade-in-up">
-                    <a href="https://youtu.be/iF7VvR9SV8E" arget="_blank" rel="noopener noreferrer"
+                    <a href="https://youtu.be/iF7VvR9SV8E" target="_blank" rel="noopener noreferrer"
                         style="display: block;">
-                        <div class="yt-thumbnail" style="background-image: url('img/copertina_deltoro.jpg');"></div>
+                        <div class="yt-thumbnail" style="background-image: url('img/web/copertina-deltoro.webp');"></div>
                     </a>
                     <div class="yt-info">
                         <h3>Guillermo del Toro e Frankenstein: una storia d'amore lunga trent'anni</h3>
                         <p>Da bambino, Del Toro si è riconosciuto nella Creatura di Mary Shelley — non come...</p>
-                        <a href="https://youtu.be/iF7VvR9SV8E" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://youtu.be/iF7VvR9SV8E" target="_blank" rel="noopener noreferrer"
                             class="text-link">GUARDA IL VIDEO SU
                             YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
                 <div class="yt-card fade-in-up" style="transition-delay: 0.1s;">
-                    <a href="https://youtu.be/wAAH2jsHn4s" arget="_blank" rel="noopener noreferrer"
+                    <a href="https://youtu.be/wAAH2jsHn4s" target="_blank" rel="noopener noreferrer"
                         style="display: block;">
-                        <div class="yt-thumbnail" style="background-image: url('img/copertina_sentimal\ hamnet.jpg');">
+                        <div class="yt-thumbnail" style="background-image: url('img/web/copertina-hamnet.webp');">
                         </div>
                     </a>
                     <div class="yt-info">
                         <h3>HAMNET e SENTIMENTAL VALUE sono lo STESSO FILM?! | Analisi e Confronto (Oscar 2026)</h3>
                         <p>Esiste una coincidenza incredibile nella stagione dei premi 2026: due dei film più
                             acclamati...</p>
-                        <a href="https://youtu.be/wAAH2jsHn4s" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://youtu.be/wAAH2jsHn4s" target="_blank" rel="noopener noreferrer"
                             class="text-link">GUARDA IL VIDEO SU
                             YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
                 <div class="yt-card fade-in-up" style="transition-delay: 0.2s;">
-                    <a href="https://youtu.be/leI9GPtgaSE" arget="_blank" rel="noopener noreferrer"
+                    <a href="https://youtu.be/leI9GPtgaSE" target="_blank" rel="noopener noreferrer"
                         style="display: block;">
-                        <div class="yt-thumbnail" style="background-image: url('img/copertina_gunn.jpg');"></div>
+                        <div class="yt-thumbnail" style="background-image: url('img/web/copertina-gunn.webp');"></div>
                     </a>
                     <div class="yt-info">
                         <h3>Ma chi è il regista di Superman?<br>La storia di James Gunn<br>Ma chi è..? #1</h3>
                         <p>Scopriamo insieme la storia incredibile di<br>James Gunn: dagli inizi nei film trash...</p>
-                        <a href="https://youtu.be/leI9GPtgaSE" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://youtu.be/leI9GPtgaSE" target="_blank" rel="noopener noreferrer"
                             class="text-link">GUARDA IL VIDEO SU
                             YOUTUBE <i class="fa-solid fa-play"></i></a>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Titoli di coda -->
+    <section class="end-credits">
+        <div class="end-credits-roll">
+            <p class="end-credits-kicker">Una produzione Timap Studios</p>
+            <div class="end-credit"><span>Regia</span><strong>Fabrizio Lo Faro</strong></div>
+            <div class="end-credit"><span>Direzione della fotografia</span><strong>Camillo Moncada</strong></div>
+            <div class="end-credit"><span>Attore e sceneggiatore</span><strong>Andrea Luvarà</strong></div>
+            <div class="end-credit"><span>Sound design</span><strong>Alessandro Conti</strong></div>
+            <p class="end-credits-last">Il prossimo titolo è il tuo.</p>
         </div>
     </section>
 
@@ -260,6 +343,7 @@
                             <li><a href="index.html">Home</a></li>
                             <li><a href="servizi.html">Servizi</a></li>
                             <li><a href="progetti.html">Progetti</a></li>
+                            <li><a href="io-sono/index.html">Io sono</a></li>
                             <li><a href="team.html">Team</a></li>
                         </ul>
                     </div>
@@ -274,13 +358,13 @@
                         </ul>
                     </div>
                     <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
-                        <a href="https://www.youtube.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="https://instagram.com/timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://instagram.com/timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://tiktok.com/@timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://www.linkedin.com/company/timapstudios/" arget="_blank"
+                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank"
                             rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
@@ -291,7 +375,7 @@
                     <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
-                    <a href="#">Terms and Condition</a>
+                    <a href="#">Termini e condizioni</a>
                     <a href="#">Privacy Policy</a>
                     <a href="#">Cookie Policy</a>
                 </div>

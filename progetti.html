@@ -7,9 +7,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Progetti - Timap Studios</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="img/web/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/web/favicon-192.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Timap Studios">
+    <meta property="og:title" content="Progetti - Timap Studios">
+    <meta property="og:description" content="Timap Studios è una casa di produzione audiovisiva indipendente: dal cinema agli spot, raccontiamo storie che lasciano il segno.">
+    <meta property="og:url" content="https://giulioalfiodimaria.github.io/Timap-Studios/progetti.html">
+    <meta property="og:image" content="https://giulioalfiodimaria.github.io/Timap-Studios/img/web/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
     <script src="main.js" defer></script>
+    <script src="fx.js" defer></script>
     <!-- Adobe Fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
     <!-- Font Awesome -->
@@ -33,6 +48,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="servizi.html">Servizi</a></li>
                     <li><a href="progetti.html">Progetti</a></li>
+                    <li><a href="io-sono/index.html">Io sono</a></li>
                     <li><a href="team.html">Team</a></li>
                 </ul>
             </nav>
@@ -61,8 +77,8 @@
             <div class="portfolio-grid fade-in-up" style="transition-delay: 0.3s;">
 
                 <!-- Project 1 -->
-                <a href="io-sono-esorcista.html" class="project-card portfolio-card" data-category="cortometraggio"
-                    style="background-image: url('img/io%20sono%20esorcista.png');">
+                <a href="io-sono-esorcista.html" data-cursor="Guarda" class="project-card portfolio-card" data-category="cortometraggio"
+                    style="background-image: url('img/web/io-sono-esorcista.webp');">
                     <div class="project-info">
                         <h3>Io sono Esorcista</h3>
                         <span class="tag">Cortometraggio</span>
@@ -70,8 +86,8 @@
                 </a>
 
                 <!-- Project 2 -->
-                <a href="lcd-servizi.html" class="project-card portfolio-card" data-category="spot"
-                    style="background-image: url('img/lcd%20servizi.jpg');">
+                <a href="lcd-servizi.html" data-cursor="Guarda" class="project-card portfolio-card" data-category="spot"
+                    style="background-image: url('img/web/lcd-servizi.webp');">
                     <div class="project-info">
                         <h3>LCD Servizi S.R.L.</h3>
                         <span class="tag">Spot pubblicitario</span>
@@ -79,8 +95,8 @@
                 </a>
 
                 <!-- Project 3 -->
-                <a href="festival-parrocchie.html" class="project-card portfolio-card" data-category="evento"
-                    style="background-image: url('img/festival%20delle%20parrocchie%204.JPG');">
+                <a href="festival-parrocchie.html" data-cursor="Guarda" class="project-card portfolio-card" data-category="evento"
+                    style="background-image: url('img/web/festival-parrocchie-4.webp');">
                     <div class="project-info">
                         <h3>Festival delle Parrocchie 4</h3>
                         <span class="tag">Evento teatrale</span>
@@ -89,7 +105,7 @@
 
                 <!-- Project 4 -->
                 <div class="project-card portfolio-card" data-category="cortometraggio"
-                    style="background-image: url('img/l%27uomo%20che%20cadde%20sulla%20terra.png');">
+                    style="background-image: url('img/web/uomo-cadde-terra.webp');">
                     <div class="project-info">
                         <h3>L'uomo che cadde sulla terra</h3>
                         <span class="tag">Cortometraggio</span>
@@ -116,6 +132,7 @@
                             <li><a href="index.html">Home</a></li>
                             <li><a href="servizi.html">Servizi</a></li>
                             <li><a href="progetti.html">Progetti</a></li>
+                            <li><a href="io-sono/index.html">Io sono</a></li>
                             <li><a href="team.html">Team</a></li>
                         </ul>
                     </div>
@@ -130,13 +147,13 @@
                         </ul>
                     </div>
                     <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
-                        <a href="https://www.youtube.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="https://instagram.com/timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://instagram.com/timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://tiktok.com/@timapstudios" arget="_blank" rel="noopener noreferrer"
+                        <a href="https://tiktok.com/@timapstudios" target="_blank" rel="noopener noreferrer"
                             class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://www.linkedin.com/company/timapstudios/" arget="_blank"
+                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank"
                             rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
@@ -147,7 +164,7 @@
                     <img loading="lazy" src="img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
                 </div>
                 <div class="footer-legal">
-                    <a href="#">Terms and Condition</a>
+                    <a href="#">Termini e condizioni</a>
                     <a href="#">Privacy Policy</a>
                     <a href="#">Cookie Policy</a>
                 </div>

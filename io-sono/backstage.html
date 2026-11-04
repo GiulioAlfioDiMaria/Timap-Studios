@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta name="description" content="Dietro le quinte e backstage della saga Io sono... di Timap Studios. Esplora gli schemi luce e il color grading prima/dopo.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backstage Unico | Io sono... - Timap Studios</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/web/favicon-192.png">
+    <link rel="apple-touch-icon" href="../img/web/favicon-192.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Timap Studios">
+    <meta property="og:title" content="Backstage Unico | Io sono... - Timap Studios">
+    <meta property="og:description" content="Dietro le quinte e backstage della saga Io sono... di Timap Studios. Esplora gli schemi luce e il color grading prima/dopo.">
+    <meta property="og:url" content="https://giulioalfiodimaria.github.io/Timap-Studios/io-sono/backstage.html">
+    <meta property="og:image" content="https://giulioalfiodimaria.github.io/Timap-Studios/img/web/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+    <script src="../main.js" defer></script>
+    <script src="../fx.js" defer></script>
+    <script src="saga.js" defer></script>
+    <!-- Adobe Fonts -->
+    <link rel="stylesheet" href="https://use.typekit.net/ziq0dcv.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="saga.css">
+</head>
+
+<body id="top">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo scritta.svg" alt="Timap Studios Logo">
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="nav-wrapper">
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">Saga Home</a></li>
+                        <li><a href="film/index.html">I Film</a></li>
+                        <li><a href="il-manifesto.html">Il Manifesto</a></li>
+                        <li><a href="backstage.html" class="active-link">Backstage</a></li>
+                    </ul>
+                </nav>
+                <a href="../index.html" class="btn btn-primary btn-contact-header"><i class="fa-solid fa-arrow-left"></i> Timap Studios</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Intro Section -->
+    <section class="about-intro" style="padding-top: 150px; padding-bottom: 30px;">
+        <div class="container">
+            <div class="services-header fade-in-up" style="margin-top: 0; margin-bottom: 20px; text-align: center;">
+                <h1 class="section-title">Dietro il <span class="highlight-underline">Frame</span></h1>
+                <p class="section-desc" style="max-width: 600px; font-size: 16px; margin: 15px auto 0 auto;">
+                    Svela i segreti tecnici delle nostre inquadrature. Esplora gli schemi luce utilizzati sul set e confronta la color grading finale con il girato RAW Log originale.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabbed Backstage Content -->
+    <section style="padding-top: 0; padding-bottom: 100px;">
+        <div class="container">
+            
+            <!-- Sticky Tab Bar -->
+            <div class="backstage-nav fade-in-up">
+                <button class="backstage-tab-btn is-active" data-target="arrotino">Arrotino</button>
+                <button class="backstage-tab-btn" data-target="esorcista">Esorcista</button>
+                <button class="backstage-tab-btn" data-target="attore">Attore</button>
+            </div>
+
+            <!-- PANE 1: ARROTINO -->
+            <div id="backstage-arrotino" class="backstage-pane is-active">
+                <div class="behind-frame-grid">
+                    
+                    <!-- Color Grading Slider -->
+                    <div class="behind-frame-card">
+                        <h3>Color Grading: Log vs Graded</h3>
+                        <div class="grading-slider-wrapper">
+                            <!-- Background (Graded/After) -->
+                            <img class="grading-image" src="img/still-arrotino.webp" alt="Arrotino - Graded Style">
+                            
+                            <!-- Overlay (LOG/Before) -->
+                            <div class="grading-overlay" style="width: 50%;">
+                                <img class="grading-image" src="img/still-arrotino.webp" alt="Arrotino - RAW Log Style">
+                            </div>
+                            
+                            <!-- Draggable elements -->
+                            <div class="grading-slider-handle" style="left: 50%;">
+                                <div class="grading-slider-button">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+                            <span class="label-before">RAW Log (Prima)</span>
+                            <span class="label-after">Graded (Dopo)</span>
+                        </div>
+                    </div>
+
+                    <!-- Lighting Scheme -->
+                    <div class="behind-frame-card">
+                        <h3>Schema Luce: Scena Alleyway</h3>
+                        <svg class="lighting-schema-svg" viewBox="0 0 400 300">
+                            <!-- Background Grid -->
+                            <defs>
+                                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.015)" stroke-width="1"/>
+                                </pattern>
+                                <radialGradient id="lightBeamArrotino" cx="0%" cy="50%" r="90%">
+                                    <stop offset="0%" stop-color="rgba(251, 124, 32, 0.45)" />
+                                    <stop offset="100%" stop-color="rgba(251, 124, 32, 0)" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+
+                            <!-- Light Beam -->
+                            <path d="M 50 80 L 220 120 L 220 180 Z" fill="url(#lightBeamArrotino)" />
+
+                            <!-- Alley Walls sketch -->
+                            <line x1="10" y1="50" x2="390" y2="50" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+                            <line x1="10" y1="250" x2="390" y2="250" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4" />
+
+                            <!-- Subject Node -->
+                            <circle cx="220" cy="150" r="18" fill="#111" stroke="var(--theme-arrotino)" stroke-width="2" />
+                            <text x="220" y="154" fill="var(--text-white)" font-size="9" text-anchor="middle" font-weight="bold">SOGGETTO</text>
+                            
+                            <!-- Camera Node -->
+                            <rect x="310" y="135" width="30" height="30" rx="3" fill="#111" stroke="var(--text-white)" stroke-width="1.5" />
+                            <text x="325" y="153" fill="var(--text-white)" font-size="8" text-anchor="middle">CAM</text>
+                            <line x1="310" y1="150" x2="280" y2="150" stroke="var(--text-gray)" stroke-width="1" stroke-dasharray="3 3" />
+                            
+                            <!-- Key Light Source (1.2k HMI) -->
+                            <circle cx="50" cy="80" r="12" fill="#fb7c20" />
+                            <line x1="50" y1="80" x2="200" y2="140" stroke="#fb7c20" stroke-width="1.5" />
+                            <text x="50" y="63" fill="var(--theme-arrotino)" font-size="9" text-anchor="middle" font-weight="bold">KEY: 1.2K HMI</text>
+
+                            <!-- Diffuser/Bounce Node -->
+                            <rect x="200" y="210" width="40" height="6" rx="1" fill="#fff" opacity="0.8" />
+                            <text x="220" y="230" fill="var(--text-gray)" font-size="8" text-anchor="middle">BOUNCE CARD</text>
+                        </svg>
+                    </div>
+
+                    <!-- Outtakes / Fuori Onda -->
+                    <div class="behind-frame-card full-width">
+                        <h3>Fuori Onda &amp; Note Tecniche</h3>
+                        <div class="outtake-clip-container">
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-microphone"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Il Suono del Metallo</span>
+                                    <span class="outtake-desc">Registrazione sul set: la mola originale dell'arrotino generava un fischio acuto che mandava in saturazione i microfoni tradizionali. Il sound designer ha dovuto schermare il microfono con schiume speciali per isolare l'attrito puro del ferro senza catturare le risonanze ambientali.</span>
+                                </div>
+                            </div>
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-clapperboard"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Inseguendo l'Alba</span>
+                                    <span class="outtake-desc">Set ad orari estremi: per ottenere la luce naturale dorata e priva di ombre dure visibile nella scena iniziale nei vicoli, la troupe ha effettuato le riprese tra le 05:00 e le 05:40 del mattino per tre giorni consecutivi.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANE 2: ESORCISTA -->
+            <div id="backstage-esorcista" class="backstage-pane">
+                <div class="behind-frame-grid">
+                    
+                    <!-- Color Grading Slider -->
+                    <div class="behind-frame-card">
+                        <h3>Color Grading: Log vs Graded</h3>
+                        <div class="grading-slider-wrapper">
+                            <!-- Background (Graded/After) -->
+                            <img class="grading-image" src="img/still-esorcista.webp" alt="Esorcista - Graded Style">
+                            
+                            <!-- Overlay (LOG/Before) -->
+                            <div class="grading-overlay" style="width: 50%;">
+                                <img class="grading-image" src="img/still-esorcista.webp" alt="Esorcista - RAW Log Style">
+                            </div>
+                            
+                            <!-- Draggable elements -->
+                            <div class="grading-slider-handle" style="left: 50%;">
+                                <div class="grading-slider-button">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+                            <span class="label-before">RAW Log (Prima)</span>
+                            <span class="label-after">Graded (Dopo)</span>
+                        </div>
+                    </div>
+
+                    <!-- Lighting Scheme -->
+                    <div class="behind-frame-card">
+                        <h3>Schema Luce: Camera da Letto</h3>
+                        <svg class="lighting-schema-svg" viewBox="0 0 400 300">
+                            <!-- Background Grid -->
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                            
+                            <defs>
+                                <radialGradient id="lightBeamEsorcistaGreen" cx="50%" cy="0%" r="100%">
+                                    <stop offset="0%" stop-color="rgba(0, 255, 102, 0.4)" />
+                                    <stop offset="100%" stop-color="rgba(0, 255, 102, 0)" />
+                                </radialGradient>
+                                <radialGradient id="lightBeamEsorcistaBlue" cx="100%" cy="100%" r="100%">
+                                    <stop offset="0%" stop-color="rgba(0, 102, 255, 0.25)" />
+                                    <stop offset="100%" stop-color="rgba(0, 102, 255, 0)" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Backlight Beam (Green rim light) -->
+                            <path d="M 200 40 L 100 170 L 300 170 Z" fill="url(#lightBeamEsorcistaGreen)" />
+                            
+                            <!-- Fill Light Beam (Blue Skypanel) -->
+                            <path d="M 350 250 L 250 170 L 180 200 Z" fill="url(#lightBeamEsorcistaBlue)" />
+
+                            <!-- Bed and Subject -->
+                            <rect x="150" y="140" width="100" height="60" rx="2" fill="#111" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                            <circle cx="200" cy="170" r="16" fill="#111" stroke="var(--theme-esorcista)" stroke-width="2" />
+                            <text x="200" y="174" fill="var(--text-white)" font-size="9" text-anchor="middle" font-weight="bold">LETTO / POSS.</text>
+
+                            <!-- Priests standing -->
+                            <circle cx="120" cy="180" r="10" fill="#222" stroke="var(--text-gray)" stroke-width="1.5" />
+                            <text x="120" y="183" fill="var(--text-white)" font-size="7" text-anchor="middle">PADRI</text>
+                            
+                            <!-- Camera Node -->
+                            <rect x="185" y="240" width="30" height="20" rx="3" fill="#111" stroke="var(--text-white)" stroke-width="1.5" />
+                            <text x="200" y="252" fill="var(--text-white)" font-size="7" text-anchor="middle">CAM</text>
+
+                            <!-- Neon Backlight (Aputure 600d + Green Gel) -->
+                            <rect x="180" y="30" width="40" height="8" fill="#00ff66" />
+                            <text x="200" y="20" fill="var(--theme-esorcista)" font-size="9" text-anchor="middle" font-weight="bold">BACKLIGHT: APUTURE + GEL VERDE</text>
+                            
+                            <!-- Fill Light (Skypanel S60) -->
+                            <circle cx="350" cy="250" r="10" fill="#0066ff" />
+                            <text x="350" y="235" fill="#0066ff" font-size="9" text-anchor="middle" font-weight="bold">FILL: SKYPANEL</text>
+                        </svg>
+                    </div>
+
+                    <!-- Outtakes / Fuori Onda -->
+                    <div class="behind-frame-card full-width">
+                        <h3>Fuori Onda &amp; Note Tecniche</h3>
+                        <div class="outtake-clip-container">
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-face-laugh-beam"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Attacchi di Ilarità Incontenibili</span>
+                                    <span class="outtake-desc">Fuori onda comici: durante le riprese dell'esorcismo finale, l'attore Andrea Luvarà (Padre Gismondo) ha sbagliato ripetutamente la dicitura delle finte formule in latino ecclesiastico dell'AEM, scatenando attacchi di risate collettive che hanno richiesto ben 14 ciak per essere completati.</span>
+                                </div>
+                            </div>
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-ghost"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Il Rigurgito al Cioccolato</span>
+                                    <span class="outtake-desc">VFX Pratici: per emulare la bava e il rigurgito demoniaco in chiave comica senza irritare la pelle dell'attrice Anastasia Cino, il reparto trucco ha ideato un composto commestibile denso a base di cioccolato fuso, menta e colorante alimentare verde.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANE 3: ATTORE -->
+            <div id="backstage-attore" class="backstage-pane">
+                <div class="behind-frame-grid">
+                    
+                    <!-- Color Grading Slider -->
+                    <div class="behind-frame-card">
+                        <h3>Color Grading: Log vs Graded</h3>
+                        <div class="grading-slider-wrapper">
+                            <!-- Background (Graded/After) -->
+                            <img class="grading-image" src="img/still-attore.webp" alt="Attore - Graded Style">
+                            
+                            <!-- Overlay (LOG/Before) -->
+                            <div class="grading-overlay" style="width: 50%;">
+                                <img class="grading-image" src="img/still-attore.webp" alt="Attore - RAW Log Style">
+                            </div>
+                            
+                            <!-- Draggable elements -->
+                            <div class="grading-slider-handle" style="left: 50%;">
+                                <div class="grading-slider-button">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+                            <span class="label-before">RAW Log (Prima)</span>
+                            <span class="label-after">Graded (Dopo)</span>
+                        </div>
+                    </div>
+
+                    <!-- Lighting Scheme -->
+                    <div class="behind-frame-card">
+                        <h3>Schema Luce: Palcoscenico Vuoto</h3>
+                        <svg class="lighting-schema-svg" viewBox="0 0 400 300">
+                            <!-- Background Grid -->
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                            
+                            <defs>
+                                <radialGradient id="lightBeamAttoreSpot" cx="100%" cy="0%" r="120%">
+                                    <stop offset="0%" stop-color="rgba(157, 78, 221, 0.45)" />
+                                    <stop offset="100%" stop-color="rgba(157, 78, 221, 0)" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Spotlight Beam (Leko Source Four) -->
+                            <path d="M 330 50 L 160 170 L 220 220 Z" fill="url(#lightBeamAttoreSpot)" />
+
+                            <!-- Stage boundaries -->
+                            <line x1="50" y1="210" x2="350" y2="210" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+                            <text x="50" y="225" fill="var(--text-gray)" font-size="8">LIMITE PALCO (PROSCENIO)</text>
+
+                            <!-- Subject Node -->
+                            <circle cx="190" cy="180" r="18" fill="#111" stroke="var(--theme-attore)" stroke-width="2" />
+                            <text x="190" y="184" fill="var(--text-white)" font-size="9" text-anchor="middle" font-weight="bold">ATTORE</text>
+                            
+                            <!-- Camera Node -->
+                            <rect x="70" y="240" width="30" height="25" rx="3" fill="#111" stroke="var(--text-white)" stroke-width="1.5" />
+                            <text x="85" y="255" fill="var(--text-white)" font-size="8" text-anchor="middle">CAM</text>
+
+                            <!-- Spotlight (Source Four Leko) -->
+                            <circle cx="330" cy="50" r="12" fill="#9d4edd" />
+                            <line x1="330" y1="50" x2="190" y2="180" stroke="#9d4edd" stroke-width="1" stroke-dasharray="2 2" />
+                            <text x="330" y="35" fill="var(--theme-attore)" font-size="9" text-anchor="middle" font-weight="bold">SPOTLIGHT: SOURCE FOUR</text>
+                        </svg>
+                    </div>
+
+                    <!-- Outtakes / Fuori Onda -->
+                    <div class="behind-frame-card full-width">
+                        <h3>Fuori Onda &amp; Note Tecniche</h3>
+                        <div class="outtake-clip-container">
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Pirandello Sotto la Pioggia</span>
+                                    <span class="outtake-desc">Adattamento sul set: durante la ripresa del monologo pirandelliano all'aperto, un temporale improvviso ha investito la piazza. Anziché interrompere, il regista Alessandro Conti ha deciso di continuare a girare. L'attore Pippo Delbono ha incorporato la pioggia nella performance in un unico memorabile piano sequenza.</span>
+                                </div>
+                            </div>
+                            <div class="outtake-item">
+                                <div class="outtake-thumbnail-sim"><i class="fa-solid fa-masks-theater"></i></div>
+                                <div class="outtake-info">
+                                    <span class="outtake-title">Le Maschere di Scena</span>
+                                    <span class="outtake-desc">Scenografia e Props: le maschere utilizzate nel film sono state modellate a mano in cuoio grezzo da un artigiano locale, riprendendo le fattezze dei caratteri classici della Commedia dell'Arte ma deformate in chiave tragico-espressionista.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-left fade-in-up">
+                    <h2>Hai un'idea che merita<br>di essere girata?</h2>
+                    <a href="../contatti.html" class="btn btn-primary btn-contact-footer">CONTATTACI <i class="fa-solid fa-play"></i></a>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-nav-col fade-in-up" style="transition-delay: 0.1s;">
+                        <h4 class="footer-heading">Saga Indice</h4>
+                        <ul>
+                            <li><a href="index.html">Saga Home</a></li>
+                            <li><a href="film/index.html">I Film</a></li>
+                            <li><a href="il-manifesto.html">Il Manifesto</a></li>
+                            <li><a href="backstage.html">Backstage</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-nav-col fade-in-up" style="transition-delay: 0.2s;">
+                        <h4 class="footer-heading">Contatti Timap</h4>
+                        <ul>
+                            <li><a href="mailto:info@timapstudios.it">info@timapstudios.it</a></li>
+                            <li class="contact-person">Fabrizio Lo Faro<br><a href="tel:+393400523247" class="phone-link">+39 340 052 3247</a></li>
+                            <li class="contact-person">Alessandro Conti<br><a href="tel:+393406163508" class="phone-link">+39 340 616 3508</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-socials fade-in-up" style="transition-delay: 0.3s;">
+                        <a href="https://www.youtube.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://instagram.com/timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@timapstudios" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.linkedin.com/company/timapstudios/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom fade-in-up" style="transition-delay: 0.4s;">
+                <p>&copy; 2026 Timap Studios. Tutti i diritti riservati.</p>
+                <div class="footer-center">
+                    <img loading="lazy" src="../img/logo footer.svg" alt="Timap Studios Logo Footer" class="footer-logo">
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Termini e condizioni</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#top" id="backToTop" class="back-to-top" aria-label="Torna su"><i class="fa-solid fa-arrow-up"></i></a>
+
+</body>
+
+</html>
